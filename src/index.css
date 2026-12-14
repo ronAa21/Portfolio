@@ -40,10 +40,77 @@
   box-sizing: border-box;
 }
 
+
+/* --- Custom Scrollbar -------------------------------------------------- */
+
+/* Firefox */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
-  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy) var(--mist);
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: var(--mist);
+}
+
+/* Thumb */
+::-webkit-scrollbar-thumb {
+  background: var(--navy);
+  border: 3px solid var(--mist);
+  border-radius: 999px;
+  background-clip: padding-box;
+  transition: background 0.25s var(--ease);
+}
+
+/* Hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+  background-clip: padding-box;
+}
+
+/* Active scrolling */
+::-webkit-scrollbar-thumb:active {
+  background: #d98b00;
+  background-clip: padding-box;
+}
+
+/* Corner */
+::-webkit-scrollbar-corner {
+  background: var(--mist);
+}
+
+/* --- Scrollbar --------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mist);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--mist);
+  border-radius: 999px;
+  background: var(--navy);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--mist);
 }
 
 body {

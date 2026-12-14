@@ -3,17 +3,18 @@
    Images and clips are imported so Vite fingerprints and optimises them.
    ========================================================================= */
 
-import petAdoptionShot from "../../visuals/web/pet-ad-pixel.webp";
-import threadsShot from "../../visuals/web/threads-pixel.webp";
-import notesShot from "../../visuals/web/notes-pixel.webp";
-import decisionShot from "../../visuals/web/decision-pixel.webp";
-import megacatShot from "../../visuals/web/megacat-pixel.webp";
-import gutenverseShot from "../../visuals/web/gutenverse-pixel.webp";
+import petAdoptionShot from "../../visuals/pet-ad.png";
+import threadsShot from "../../visuals/threads-pic.png";
+import notesShot from "../../visuals/notes-pic.png";
+import decisionShot from "../../visuals/decision-pic.png";
+import megacatShot from "../../visuals/megacat-pic.png";
+import gutenverseShot from "../../visuals/gutenverse-pic.png";
 
 import vrCert from "../../visuals/web/cert-virtual-reality.webp";
 import cyberCert from "../../visuals/web/intro-cybersec.webp";
 import pythonCert from "../../visuals/web/python-cert.webp";
 import ncCert from "../../visuals/web/ncII-ss.webp";
+import cocCert from "../../visuals/coc.jpg";
 
 import ugcVid from "../media/web/UGC-Sample.mp4";
 import facelessVid from "../media/web/faceless-channel-vid.mp4";
@@ -39,11 +40,12 @@ export const ui = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   play: "Play",
+  previous: "Previous videos",
+  next: "Next videos",
+  reelsLabel: "Video reels",
   live: "Live site",
   code: "Code",
   demo: "Watch demo",
-  linksSoon: "Links coming soon",
-  screenshotSoon: "Screenshot coming soon",
   newTab: "(opens in a new tab)",
 };
 
@@ -55,7 +57,7 @@ export const sections = {
   },
   videos: {
     kicker: "Video",
-    title: "UGC & short-form videos",
+    title: "UGC & short‑form videos",
     lead: "Creator-style and short clips edited to hold attention and tell a story.",
   },
   about: {
@@ -111,91 +113,100 @@ export const projects = [
     id: "project-s",
     name: "Project S",
     mark: "PS",
-    blurb:
-      "An order tracking platform with real-time status updates, a cash flow management system, and a real-time chat feature that enables seamless communication between customers and managers.",
+    blurb: "Order tracking with live status, cash flow management and real-time chat.",
     tech: ["HTML", "CSS", "JavaScript", "Node.js", "MySQL", "Socket.io"],
     image: threadsShot,
     imageAlt: "Project S login screen with an email and password form",
     live: "https://project-s-nhsi.onrender.com/",
     code: "https://github.com/ronAa21/Project-CashFlow",
     demo: "https://www.youtube.com/watch?v=7gD3Z_tc0Rw",
+    span: 8,
+    tint: "#3a4a6b",
   },
   {
     id: "pet-adoption",
     name: "Pet Adoption",
     mark: "PA",
-    blurb:
-      "A pet adoption app with the format of a dating app: browse rescues, match with a pet, and start the adoption conversation.",
+    blurb: "Dating-app style adoption: browse rescues, match, start the conversation.",
     tech: ["React", "Node.js", "Tailwind", "MySQL", "Axios"],
     image: petAdoptionShot,
-    imageAlt: "Pet Adoption app login screen with a cat photo and sign-in form",
+    imageAlt: "Pet Adoption login screen with a cat photo and sign-in form",
     live: "https://pet-adoption-web-t3i8.onrender.com",
     code: "https://github.com/ronAa21/Pet-Adoption/tree/main",
     demo: "",
+    span: 4,
+    tint: "#1f6f68",
   },
   {
     id: "notes",
     name: "Notes App",
     mark: "NA",
-    blurb:
-      "A simple notes app that highlights full CRUD: create, read, update and delete notes through a small Node + MySQL backend.",
+    blurb: "A simple full-CRUD notes app on a small Node and MySQL backend.",
     tech: ["HTML", "CSS", "JavaScript", "Node.js", "MySQL"],
     image: notesShot,
     imageAlt: "Notes App login screen with an email and password form",
     live: "https://first-notes.onrender.com/index.html",
     code: "https://github.com/ronAa21/Notes-Website",
     demo: "",
+    span: 4,
+    tint: "#6b2f66",
   },
   {
     id: "decision-app",
     name: "Decision-App",
     mark: "DA",
-    blurb:
-      "A decision support tool focusing on weighted scoring logic, and also highlights the use of a scalable MVC backend architecture.",
-    tech: ["ReactJS", "JavaScript", "Node.js", "MySQL"],
+    blurb: "Weighted-scoring decision support on an MVC backend.",
+    tech: ["React", "JavaScript", "Node.js", "MySQL"],
     image: decisionShot,
     imageAlt: "Decision-App screen showing weighted criteria and a scored option list",
     live: "",
     code: "https://github.com/ronAa21/Decision-app/tree/main",
     demo: "",
+    span: 4,
+    tint: "#4a2a8a",
+    focus: "left top",
   },
   {
     id: "library",
     name: "Library",
     mark: "LB",
-    blurb:
-      "A gallery site focusing on masonry layouts that also highlights the use of CRUD across the collection.",
-    tech: ["HTML/CSS", "JavaScript", "Node.js", "MySQL", "Grid"],
+    blurb: "A masonry gallery with CRUD across the collection.",
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "MySQL"],
     image: null,
     imageAlt: "",
     live: "",
     code: "https://github.com/ronAa21/mock-library",
     demo: "",
+    span: 4,
+    tint: "#2b3a5c",
   },
   {
     id: "megacat",
     name: "Megacat About-me",
     mark: "MC",
-    blurb: "A commissioned about-me website for a client I worked with previously at Megacat.",
-    tech: ["HTML/CSS", "JavaScript"],
+    blurb: "A commissioned about-me site for a client at Megacat.",
+    tech: ["HTML", "CSS", "JavaScript"],
     image: megacatShot,
     imageAlt: "Megacat About-me site with a game banner and a welcome login panel",
     live: "https://about-me-website-five.vercel.app/",
     code: "https://github.com/ronAa21/About-me-website",
     demo: "",
+    span: 6,
+    tint: "#7a5212",
   },
   {
     id: "gutenverse",
     name: "Gutenverse Clone",
     mark: "GV",
-    blurb:
-      "A static rebuild of the Gutenverse site, focused on matching the original layout with a clean CSS grid.",
+    blurb: "A static rebuild matching the original layout with CSS grid.",
     tech: ["HTML", "CSS", "Grid"],
     image: gutenverseShot,
     imageAlt: "Gutenverse Clone home page with the AiYou masthead and post grid",
     live: "https://gutenverse-clone-3q4z.vercel.app/",
     code: "https://github.com/ronAa21/Gutenverse-Clone-",
     demo: "",
+    span: 6,
+    tint: "#555a63",
   },
 ];
 
@@ -280,6 +291,14 @@ export const about = {
 };
 
 export const certifications = [
+  {
+    id: "internship",
+    name: "Certificate of Completion",
+    issuer: "Cloudwalk Digital Inc. · UI/UX Department",
+    year: "2026",
+    note: "Completed a 243-hour internship program, September 1 – October 23, 2026.",
+    image: cocCert,
+  },
   {
     id: "vr",
     name: "Virtual vs. Reality",

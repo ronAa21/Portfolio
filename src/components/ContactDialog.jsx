@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
 import { contact, emailjs as emailConfig, sections } from "../data/content";
+import { pauseScroll, resumeScroll } from "../lib/smoothScroll";
 import "./ContactDialog.css";
 
 const EMPTY = { name: "", email: "", message: "" };
@@ -28,6 +29,7 @@ export default function ContactDialog({ open, onClose }) {
 
     document.body.style.overflow = "hidden";
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    pauseScroll();
 
     const timer = window.setTimeout(() => firstFieldRef.current?.focus(), 50);
 
@@ -35,6 +37,7 @@ export default function ContactDialog({ open, onClose }) {
       window.clearTimeout(timer);
       document.body.style.overflow = previousOverflow;
       document.body.style.paddingRight = previousPadding;
+      resumeScroll();
       if (triggerRef.current instanceof HTMLElement) triggerRef.current.focus();
     };
   }, [open]);

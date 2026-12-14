@@ -5,62 +5,57 @@ import "./Work.css";
 
 const EXTERNAL = { target: "_blank", rel: "noreferrer" };
 
-function ProjectCard({ project }) {
-  const { name, mark, blurb, tech, image, imageAlt, live, code, demo } = project;
-  const hasLinks = Boolean(live || code || demo);
+function ProjectTile({ project, index }) {
+  const { name, mark, blurb, tech, image, imageAlt, live, code, demo, span, tint, focus } =
+    project;
+
+  const links = [
+    live ? { label: ui.live, href: live } : null,
+    code ? { label: ui.code, href: code } : null,
+    demo ? { label: ui.demo, href: demo } : null,
+  ].filter(Boolean);
 
   return (
-    <article className="project">
+    <article
+      className={`tile tile--${span}${image ? "" : " tile--empty"}`}
+      style={{ "--tint": tint }}
+    >
       {image ? (
-        <MediaImage className="project-media" src={image} alt={imageAlt} />
+        <MediaImage
+          className="tile-media"
+          src={image}
+          alt={imageAlt}
+          style={focus ? { objectPosition: focus } : undefined}
+        />
       ) : (
-        <div
-          className="project-media project-media--empty"
-          role="img"
-          aria-label={`${name} preview coming soon`}
-        >
-          <div className="placeholder">
-            <span className="placeholder-mark" aria-hidden="true">
-              {mark}
-            </span>
-            <span className="placeholder-text">{ui.screenshotSoon}</span>
-          </div>
-        </div>
+        <span className="tile-mark" aria-hidden="true">
+          {mark}
+        </span>
       )}
 
-      <div className="project-body">
-        <h3 className="project-name">{name}</h3>
-        <p className="project-blurb">{blurb}</p>
+      <div className="tile-top">
+        <span className="tile-stack">{tech.join(" · ")}</span>
+        <span className="tile-index" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
 
-        <ul className="project-tech" aria-label={`${name} tech stack`}>
-          {tech.map((item) => (
-            <li key={item}>{item}</li>
+      <div className="tile-info">
+        <h3 className="tile-name">{name}</h3>
+        <p className="tile-text">{blurb}</p>
+
+        <div className="tile-links">
+          {links.map((link, position) => (
+            <a
+              key={link.label}
+              className={`tile-link${position === 0 ? " tile-link--primary" : ""}`}
+              href={link.href}
+              aria-label={`${link.label} — ${name} ${ui.newTab}`}
+              {...EXTERNAL}
+            >
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
           ))}
-        </ul>
-
-        <div className="project-links">
-          {live ? (
-            <a className="project-link" href={live} {...EXTERNAL}>
-              {ui.live} <span aria-hidden="true">↗</span>
-              <span className="sr-only"> {ui.newTab}</span>
-            </a>
-          ) : null}
-
-          {code ? (
-            <a className="project-link" href={code} {...EXTERNAL}>
-              {ui.code} <span aria-hidden="true">↗</span>
-              <span className="sr-only"> {ui.newTab}</span>
-            </a>
-          ) : null}
-
-          {demo ? (
-            <a className="project-link" href={demo} {...EXTERNAL}>
-              {ui.demo} <span aria-hidden="true">↗</span>
-              <span className="sr-only"> {ui.newTab}</span>
-            </a>
-          ) : null}
-
-          {!hasLinks ? <span className="project-note">{ui.linksSoon}</span> : null}
         </div>
       </div>
     </article>
@@ -77,9 +72,10 @@ export default function Work() {
           title={sections.work.title}
           lead={sections.work.lead}
         />
-        <div className="work-grid">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+
+        <div className="gallery">
+          {projects.map((project, index) => (
+            <ProjectTile key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ui } from "./data/content";
+import { startSmoothScroll, stopSmoothScroll } from "./lib/smoothScroll";
 import Nav from "./components/Nav";
 import PageLoader from "./components/PageLoader";
 import Hero from "./components/Hero";
@@ -18,6 +19,12 @@ export default function App() {
   useEffect(() => {
     const timer = window.setTimeout(() => setReady(true), 2400);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  // Slippery scrolling plus eased in-page anchors.
+  useEffect(() => {
+    startSmoothScroll();
+    return stopSmoothScroll;
   }, []);
 
   return (

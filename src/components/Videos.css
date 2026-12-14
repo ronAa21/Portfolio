@@ -1,40 +1,105 @@
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
-  margin-top: clamp(28px, 4vw, 44px);
-}
+/* Horizontal reel rail: portrait cards, snap scrolling, hover preview. */
 
-.video {
+.videos-head {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.video-frame {
+/* keeps "short-form" from splitting across lines */
+.videos-head .h2 {
+  text-wrap: pretty;
+}
+
+.rail-nav {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.rail-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease),
+    border-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.rail-btn:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.rail-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* --- Rail -------------------------------------------------------------- */
+
+.reel-rail {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 20px);
+  margin-top: clamp(28px, 4vw, 44px);
+  margin-right: calc(var(--gutter) * -1);
+  padding-right: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reel-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.reel-rail:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 6px;
+  border-radius: var(--r-sm);
+}
+
+.reel {
+  flex: 0 0 clamp(232px, 22vw, 292px);
+  scroll-snap-align: start;
+}
+
+/* --- Frame ------------------------------------------------------------- */
+
+.reel-frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: var(--r-md);
   background: #0b1226;
+  box-shadow: 0 24px 40px -34px rgba(20, 33, 61, 0.85);
 }
 
-.video-el,
-.video-thumb {
+.reel-el,
+.reel-thumb {
   width: 100%;
   height: 100%;
 }
 
-.video-el {
+.reel-el {
   object-fit: contain;
   background: #0b1226;
 }
 
-.video-poster {
+.reel-poster {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -43,25 +108,135 @@
   cursor: pointer;
 }
 
-.video-poster:focus-visible {
+.reel-poster:focus-visible {
   outline-color: var(--amber);
   outline-offset: -4px;
-  border-radius: var(--r-md);
 }
 
-.video-thumb {
+.reel-thumb {
   position: absolute;
   inset: 0;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.45s var(--ease);
+  transition: opacity 0.45s var(--ease), transform 0.6s var(--ease);
 }
 
-.video-frame.is-ready .video-thumb {
+.reel-frame.is-ready .reel-thumb {
   opacity: 1;
 }
 
-.video-shimmer {
+.reel-poster:hover .reel-thumb {
+  transform: scale(1.03);
+}
+
+.reel-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 11, 24, 0.5) 0%,
+    rgba(6, 11, 24, 0.06) 34%,
+    rgba(6, 11, 24, 0.28) 62%,
+    rgba(6, 11, 24, 0.86) 100%
+  );
+}
+
+/* --- Card chrome ------------------------------------------------------- */
+
+.reel-top {
+  position: absolute;
+  inset: 14px 14px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reel-index {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--amber);
+}
+
+.reel-tag {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.reel-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.reel-play::after {
+  content: "";
+  margin-left: 4px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid var(--white);
+  transition: border-left-color 0.25s var(--ease);
+}
+
+.reel-poster:hover .reel-play,
+.reel-poster:focus-visible .reel-play {
+  border-color: var(--amber);
+  background: var(--amber);
+  transform: scale(1.06);
+}
+
+.reel-poster:hover .reel-play::after,
+.reel-poster:focus-visible .reel-play::after {
+  border-left-color: var(--ink);
+}
+
+.reel-title {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  text-align: left;
+}
+
+/* --- Loading ----------------------------------------------------------- */
+
+.reel-shimmer {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -72,16 +247,16 @@
     transparent 85%
   );
   transform: translateX(-100%);
-  animation: video-shimmer 1.35s ease-in-out infinite;
+  animation: reel-shimmer 1.35s ease-in-out infinite;
 }
 
-@keyframes video-shimmer {
+@keyframes reel-shimmer {
   to {
     transform: translateX(100%);
   }
 }
 
-.video-spinner {
+.reel-spinner {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -92,98 +267,50 @@
   border: 3px solid rgba(255, 255, 255, 0.28);
   border-top-color: var(--amber);
   border-radius: 50%;
-  animation: video-spin 0.8s linear infinite;
+  animation: reel-spin 0.8s linear infinite;
   pointer-events: none;
 }
 
-@keyframes video-spin {
+@keyframes reel-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-.video-veil {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(11, 18, 38, 0.1), rgba(11, 18, 38, 0.6));
-}
+/* --- Responsive -------------------------------------------------------- */
 
-.video-no {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  z-index: 3;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--amber);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
-}
+@media (max-width: 720px) {
+  .videos-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
 
-.video-play {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.7);
-  transition: transform 0.25s var(--ease);
-}
+  .rail-nav {
+    padding-bottom: 0;
+  }
 
-.video-play::after {
-  content: "";
-  margin-left: 4px;
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
-  border-left: 15px solid var(--ink);
-}
-
-.video-poster:hover .video-play {
-  transform: scale(1.08);
-}
-
-.video-cap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-}
-
-.video-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.video-tag {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-@media (min-width: 760px) {
-  .video-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .reel {
+    flex-basis: 74vw;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .video-shimmer {
+  .reel-shimmer {
     animation: none;
     opacity: 0.4;
   }
 
-  .video-spinner {
+  .reel-spinner {
     animation: none;
   }
 
-  .video-thumb {
+  .reel-thumb,
+  .reel-play {
     transition: none;
+  }
+
+  .reel-poster:hover .reel-thumb {
+    transform: none;
   }
 }

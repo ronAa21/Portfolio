@@ -155,11 +155,16 @@
 /* --- Mobile panel ------------------------------------------------------ */
 
 .nav-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
   visibility: hidden;
   max-height: 0;
   overflow: hidden;
   background: var(--navy);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 26px 42px -32px rgba(0, 0, 0, 0.85);
   transition: max-height 0.35s var(--ease), visibility 0.35s;
 }
 
