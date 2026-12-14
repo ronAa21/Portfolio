@@ -335,4 +335,32 @@ export const contact = {
     value: "Aaron Philip Pagente",
     href: "https://www.linkedin.com/in/aaron-philip-pagente-a606283a5/",
   },
+  form: {
+    title: "Send me a message",
+    intro: "Tell me what you’re working on and I’ll get back to you.",
+    name: "Name",
+    namePlaceholder: "Your name",
+    email: "Email",
+    emailPlaceholder: "you@example.com",
+    message: "Message",
+    messagePlaceholder: "A few lines about the project or role…",
+    submit: "Send message",
+    sending: "Sending…",
+    successTitle: "Message sent",
+    successBody: "Thanks for reaching out. I’ll reply as soon as I can.",
+    successAction: "Send another",
+    errorTitle: "Message not sent",
+    errorBody: "Something went wrong on the way. Try again, or email me directly at",
+    errorAction: "Try again",
+    close: "Close dialog",
+    closeAction: "Close",
+    direct: "Or email me directly at",
+  },
+};
+
+/* EmailJS keys for the contact form. These are public browser credentials. */
+export const emailjs = {
+  serviceId: "service_9c0qg7q",
+  templateId: "template_iq7uu1j",
+  publicKey: "uriJ2YF-eL2YRHeVa",
 };

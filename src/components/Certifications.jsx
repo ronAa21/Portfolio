@@ -1,4 +1,5 @@
 import { certifications, sections } from "../data/content";
+import MediaImage from "./MediaImage";
 import SectionHead from "./SectionHead";
 import "./Certifications.css";
 
@@ -20,14 +21,11 @@ export default function Certifications() {
         <ul className="cert-grid">
           {certifications.map((item) => (
             <li className="cert" key={item.id}>
-              <div className="cert-media">
-                <img
-                  src={item.image}
-                  alt={`${item.name} certificate`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <MediaImage
+                className="cert-media"
+                src={item.image}
+                alt={`${item.name} certificate`}
+              />
               <h3 className="cert-name">{item.name}</h3>
               <p className="cert-meta">
                 {item.issuer} · {item.year}

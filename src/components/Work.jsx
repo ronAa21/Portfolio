@@ -1,4 +1,5 @@
 import { projects, sections, ui } from "../data/content";
+import MediaImage from "./MediaImage";
 import SectionHead from "./SectionHead";
 import "./Work.css";
 
@@ -11,9 +12,7 @@ function ProjectCard({ project }) {
   return (
     <article className="project">
       {image ? (
-        <div className="project-media">
-          <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
-        </div>
+        <MediaImage className="project-media" src={image} alt={imageAlt} />
       ) : (
         <div
           className="project-media project-media--empty"

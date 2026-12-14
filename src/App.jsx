@@ -1,5 +1,7 @@
+import { useCallback, useEffect, useState } from "react";
 import { ui } from "./data/content";
 import Nav from "./components/Nav";
+import PageLoader from "./components/PageLoader";
 import Hero from "./components/Hero";
 import Tools from "./components/Tools";
 import Work from "./components/Work";
@@ -9,8 +11,19 @@ import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 
 export default function App() {
+  const [ready, setReady] = useState(false);
+  const handleLoaded = useCallback(() => setReady(true), []);
+
+  // Safety net: reveal the hero even if the loader never reports back.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 2400);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="page">
+    <div className={`page${ready ? " is-ready" : ""}`}>
+      <PageLoader onFinish={handleLoaded} />
+
       <a className="skip-link" href="#main">
         {ui.skipLink}
       </a>

@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { contact, profile, sections, ui } from "../data/content";
+import ContactDialog from "./ContactDialog";
 import "./Contact.css";
 
 const items = [contact.email, contact.phone, contact.github, contact.linkedin];
 
 export default function Contact() {
+  const [open, setOpen] = useState(false);
   const year = new Date().getFullYear();
 
   return (
@@ -32,9 +35,17 @@ export default function Contact() {
           ))}
         </ul>
 
-        <a className="btn contact-cta" href={contact.email.href}>
+        <button
+          type="button"
+          className="btn contact-cta"
+          onClick={(event) => {
+            // keep focus on the trigger so the dialog can hand it back on close
+            event.currentTarget.focus();
+            setOpen(true);
+          }}
+        >
           {ui.emailMe} <span aria-hidden="true">→</span>
-        </a>
+        </button>
 
         <div className="contact-foot">
           <span>
@@ -43,6 +54,8 @@ export default function Contact() {
           <a href="#top">{ui.backToTop} ↑</a>
         </div>
       </div>
+
+      <ContactDialog open={open} onClose={() => setOpen(false)} />
     </footer>
   );
 }

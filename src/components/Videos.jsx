@@ -1,23 +1,39 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sections, ui, videos } from "../data/content";
 import SectionHead from "./SectionHead";
 import "./Videos.css";
 
 function VideoCard({ item, index }) {
   const [playing, setPlaying] = useState(false);
+  const [posterReady, setPosterReady] = useState(false);
+  const [buffering, setBuffering] = useState(true);
+
+  // Never let a stuck poster keep the shimmer up forever.
+  useEffect(() => {
+    if (posterReady) return undefined;
+    const timer = window.setTimeout(() => setPosterReady(true), 2600);
+    return () => window.clearTimeout(timer);
+  }, [posterReady]);
 
   return (
     <figure className="video">
-      <div className="video-frame">
+      <div className={`video-frame${posterReady || playing ? " is-ready" : ""}`}>
         {playing ? (
-          <video
-            className="video-el"
-            src={item.src}
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-          />
+          <>
+            <video
+              className="video-el"
+              src={item.src}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              onLoadedData={() => setBuffering(false)}
+              onCanPlay={() => setBuffering(false)}
+              onPlaying={() => setBuffering(false)}
+              onWaiting={() => setBuffering(true)}
+            />
+            {buffering ? <span className="video-spinner" aria-hidden="true" /> : null}
+          </>
         ) : (
           <button
             type="button"
@@ -33,7 +49,10 @@ function VideoCard({ item, index }) {
               playsInline
               tabIndex={-1}
               aria-hidden="true"
+              onLoadedData={() => setPosterReady(true)}
+              onCanPlay={() => setPosterReady(true)}
             />
+            {!posterReady ? <span className="video-shimmer" aria-hidden="true" /> : null}
             <span className="video-veil" aria-hidden="true" />
             <span className="video-no" aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
