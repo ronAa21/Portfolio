@@ -294,7 +294,7 @@ export const certifications = [
   {
     id: "internship",
     name: "Certificate of Completion",
-    issuer: "Cloudwalk Digital Inc. · UI/UX Department",
+    issuer: "Cloudwalk Digital Inc. · Software Company",
     year: "2026",
     note: "Completed a 243-hour internship program, September 1 – October 23, 2026.",
     image: cocCert,
