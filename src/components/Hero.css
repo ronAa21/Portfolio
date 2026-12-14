@@ -1,0 +1,99 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  background-color: var(--ink);
+  background-image: radial-gradient(circle at 70% 30%, var(--navy), var(--ink) 85%);
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(56px, 9vw, 116px) var(--gutter) clamp(36px, 5vw, 56px);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.hero-dash {
+  width: 28px;
+  height: 2px;
+  background: var(--amber);
+}
+
+.hero-name {
+  margin-top: 20px;
+  max-width: 16ch;
+  font-size: clamp(38px, 7.2vw, 82px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.hero-role {
+  margin-top: clamp(16px, 2vw, 24px);
+  max-width: 24ch;
+  font-size: clamp(21px, 3.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+  text-wrap: balance;
+}
+
+.hero-intro {
+  margin-top: 18px;
+  max-width: 48ch;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  margin-top: clamp(40px, 6vw, 76px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-step b {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+}
+
+.hero-step span {
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 640px) {
+  .hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+
+  .hero-name {
+    max-width: 100%;
+  }
+}

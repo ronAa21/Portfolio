@@ -1,38 +1,31 @@
-import SoundToggle from "./components/SoundToggle";
-import LoadingScreen from "./components/LoadingScreen";
-import ClickFX from "./components/ClickFX";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import About from "./page/About";
-import Home from "./page/Home";
-import Portfolio from "./page/Portfolio";
-import Achievements from "./page/Achievements";
-import Contact from "./page/Contact";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Tools from "./components/Tools";
+import Work from "./components/Work";
+import Videos from "./components/Videos";
+import About from "./components/About";
+import Certifications from "./components/Certifications";
+import Contact from "./components/Contact";
 
-// Every page renders its own pixel-game nav (PixelNav).
-function Shell() {
+export default function App() {
   return (
-    <div className="min-h-screen">
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/achievements" element={<Achievements />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+    <div className="page">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-      <SoundToggle />
-      <LoadingScreen />
-      <ClickFX />
+      <Nav />
+
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Tools />
+        <Work />
+        <Videos />
+        <About />
+        <Certifications />
+      </main>
+
+      <Contact />
     </div>
   );
 }
-
-function App() {
-  return (
-    <BrowserRouter>
-      <Shell />
-    </BrowserRouter>
-  );
-}
-
-export default App;

@@ -1,0 +1,146 @@
+.about-top {
+  display: grid;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.about-grid {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.about-block {
+  padding-top: 16px;
+  border-top: 4px solid var(--amber);
+}
+
+.about-label {
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* --- Experience -------------------------------------------------------- */
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.exp-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.exp-when {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.exp-role {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.exp-org {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* --- Education --------------------------------------------------------- */
+
+.edu-program {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.edu-school {
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.edu-when {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* --- Skills ------------------------------------------------------------ */
+
+.skill-group + .skill-group {
+  margin-top: 14px;
+}
+
+.skill-group h4 {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-list li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--mist);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+@media (min-width: 900px) {
+  .about-top {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-block--exp {
+    grid-column: 1 / -1;
+  }
+}
