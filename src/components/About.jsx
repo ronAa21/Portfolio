@@ -1,4 +1,4 @@
-import { about } from "../data/content";
+import { about, sections } from "../data/content";
 import "./About.css";
 
 export default function About() {
@@ -7,9 +7,9 @@ export default function About() {
       <div className="container">
         <div className="about-top">
           <div>
-            <p className="kicker">About me</p>
+            <p className="kicker">{sections.about.kicker}</p>
             <h2 className="h2" id="about-title">
-              {about.title}
+              {sections.about.title}
             </h2>
           </div>
           <div className="about-copy">
@@ -21,7 +21,7 @@ export default function About() {
 
         <div className="about-grid">
           <div className="about-block about-block--exp">
-            <h3 className="about-label">Experience</h3>
+            <h3 className="about-label">{sections.about.experience}</h3>
             <ol className="exp-list">
               {about.experience.map((job) => (
                 <li className="exp-item" key={`${job.role}-${job.org}`}>
@@ -34,14 +34,14 @@ export default function About() {
           </div>
 
           <div className="about-block">
-            <h3 className="about-label">Education</h3>
+            <h3 className="about-label">{sections.about.education}</h3>
             <p className="edu-program">{about.education.program}</p>
             <p className="edu-school">{about.education.school}</p>
             <p className="edu-when">{about.education.when}</p>
           </div>
 
           <div className="about-block">
-            <h3 className="about-label">Skills</h3>
+            <h3 className="about-label">{sections.about.skills}</h3>
             {about.skills.map((group) => (
               <div className="skill-group" key={group.group}>
                 <h4>{group.group}</h4>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { videoIntro, videos } from "../data/content";
+import { sections, ui, videos } from "../data/content";
 import SectionHead from "./SectionHead";
 import "./Videos.css";
 
@@ -23,7 +23,7 @@ function VideoCard({ item, index }) {
             type="button"
             className="video-poster"
             onClick={() => setPlaying(true)}
-            aria-label={`Play ${item.title}`}
+            aria-label={`${ui.play} ${item.title}`}
           >
             <video
               className="video-thumb"
@@ -57,9 +57,9 @@ export default function Videos() {
       <div className="container">
         <SectionHead
           id="videos-title"
-          label="Video"
-          title="UGC & short-form videos"
-          lead={videoIntro}
+          label={sections.videos.kicker}
+          title={sections.videos.title}
+          lead={sections.videos.lead}
         />
         <div className="video-grid">
           {videos.map((item, index) => (

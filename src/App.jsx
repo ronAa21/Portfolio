@@ -1,3 +1,4 @@
+import { ui } from "./data/content";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Tools from "./components/Tools";
@@ -11,7 +12,7 @@ export default function App() {
   return (
     <div className="page">
       <a className="skip-link" href="#main">
-        Skip to content
+        {ui.skipLink}
       </a>
 
       <Nav />

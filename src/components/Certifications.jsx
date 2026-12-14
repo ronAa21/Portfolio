@@ -1,4 +1,4 @@
-import { certifications } from "../data/content";
+import { certifications, sections } from "../data/content";
 import SectionHead from "./SectionHead";
 import "./Certifications.css";
 
@@ -12,9 +12,9 @@ export default function Certifications() {
       <div className="container">
         <SectionHead
           id="certifications-title"
-          label="Credentials"
-          title="Certifications"
-          lead="Courses and credentials that back up my skills."
+          label={sections.certifications.kicker}
+          title={sections.certifications.title}
+          lead={sections.certifications.lead}
         />
 
         <ul className="cert-grid">

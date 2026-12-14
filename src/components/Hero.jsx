@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="hero-inner">
         <p className="hero-eyebrow">
           <span className="hero-dash" aria-hidden="true" />
-          Hi, I’m
+          {profile.eyebrow}
         </p>
 
         <h1 className="hero-name" id="hero-title">

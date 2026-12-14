@@ -1,4 +1,4 @@
-import { projects } from "../data/content";
+import { projects, sections, ui } from "../data/content";
 import SectionHead from "./SectionHead";
 import "./Work.css";
 
@@ -24,7 +24,7 @@ function ProjectCard({ project }) {
             <span className="placeholder-mark" aria-hidden="true">
               {mark}
             </span>
-            <span className="placeholder-text">Screenshot coming soon</span>
+            <span className="placeholder-text">{ui.screenshotSoon}</span>
           </div>
         </div>
       )}
@@ -42,26 +42,26 @@ function ProjectCard({ project }) {
         <div className="project-links">
           {live ? (
             <a className="project-link" href={live} {...EXTERNAL}>
-              Live site <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
+              {ui.live} <span aria-hidden="true">↗</span>
+              <span className="sr-only"> {ui.newTab}</span>
             </a>
           ) : null}
 
           {code ? (
             <a className="project-link" href={code} {...EXTERNAL}>
-              Code <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
+              {ui.code} <span aria-hidden="true">↗</span>
+              <span className="sr-only"> {ui.newTab}</span>
             </a>
           ) : null}
 
           {demo ? (
             <a className="project-link" href={demo} {...EXTERNAL}>
-              Watch demo <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
+              {ui.demo} <span aria-hidden="true">↗</span>
+              <span className="sr-only"> {ui.newTab}</span>
             </a>
           ) : null}
 
-          {!hasLinks ? <span className="project-note">Links coming soon</span> : null}
+          {!hasLinks ? <span className="project-note">{ui.linksSoon}</span> : null}
         </div>
       </div>
     </article>
@@ -74,9 +74,9 @@ export default function Work() {
       <div className="container">
         <SectionHead
           id="work-title"
-          label="Portfolio"
-          title="Selected work"
-          lead="Web apps from my internship, academic and personal projects."
+          label={sections.work.kicker}
+          title={sections.work.title}
+          lead={sections.work.lead}
         />
         <div className="work-grid">
           {projects.map((project) => (

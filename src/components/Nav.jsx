@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { navItems, profile } from "../data/content";
+import { navItems, profile, ui } from "../data/content";
 import "./Nav.css";
 
 const DESKTOP_QUERY = "(min-width: 901px)";
@@ -48,7 +48,7 @@ export default function Nav() {
         </ul>
 
         <a className="nav-cta" href="#contact">
-          Get in touch
+          {ui.cta}
         </a>
 
         <button
@@ -56,7 +56,7 @@ export default function Nav() {
           className={`burger${open ? " is-open" : ""}`}
           aria-expanded={open}
           aria-controls="nav-panel"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? ui.menuClose : ui.menuOpen}
           onClick={() => setOpen((value) => !value)}
         >
           <span className="burger-box" aria-hidden="true">
@@ -79,7 +79,7 @@ export default function Nav() {
           ))}
         </ul>
         <a className="nav-panel-cta" href="#contact" onClick={close}>
-          Get in touch
+          {ui.cta}
         </a>
       </div>
     </nav>

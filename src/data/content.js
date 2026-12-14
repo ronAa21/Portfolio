@@ -21,8 +21,56 @@ import transitionVid from "../media/web/transitional-vid.mp4";
 export const profile = {
   name: "Aaron Philip C. Pagente",
   brand: "Aaron Pagente",
+  eyebrow: "Hi, I’m",
   role: "Full-stack developer and video editor",
   intro: "I build web apps and create UGC and short-form videos.",
+};
+
+/* Interface labels, kept here so every string on the page is editable in one place. */
+export const ui = {
+  skipLink: "Skip to content",
+  cta: "Get in touch",
+  emailMe: "Email me",
+  backToTop: "Back to top",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  play: "Play",
+  live: "Live site",
+  code: "Code",
+  demo: "Watch demo",
+  linksSoon: "Links coming soon",
+  screenshotSoon: "Screenshot coming soon",
+  newTab: "(opens in a new tab)",
+};
+
+export const sections = {
+  work: {
+    kicker: "Portfolio",
+    title: "Selected work",
+    lead: "Web apps from my internship, academic and personal projects.",
+  },
+  videos: {
+    kicker: "Video",
+    title: "UGC & short-form videos",
+    lead: "Creator-style and short clips edited to hold attention and tell a story.",
+  },
+  about: {
+    kicker: "About me",
+    title: "I build web apps and edit content",
+    experience: "Experience",
+    education: "Education",
+    skills: "Skills",
+  },
+  certifications: {
+    kicker: "Credentials",
+    title: "Certifications",
+    lead: "Courses and credentials that back up my skills.",
+  },
+  contact: {
+    kicker: "Contact",
+    title: "Contact me",
+    lead: "Have a project or an opportunity in mind? Send me a message.",
+  },
 };
 
 export const navItems = [
@@ -96,9 +144,6 @@ export const projects = [
   },
 ];
 
-export const videoIntro =
-  "Creator-style and short clips edited to hold attention and tell a story.";
-
 export const videos = [
   {
     id: "ugc",
@@ -139,7 +184,6 @@ export const videos = [
 ];
 
 export const about = {
-  title: "I build web apps and edit content",
   summary: [
     "I’m a 4th-year BS Information Technology student with hands-on experience building web applications through academic, personal and internship work. I work with JavaScript, React.js, Node.js, Express.js, MySQL and PostgreSQL, and use Python for machine learning.",
     "I have also produced video content with CapCut and AI tools, and my time in chat support and reception strengthened how I communicate with clients and teams.",
@@ -216,8 +260,6 @@ export const certifications = [
 ];
 
 export const contact = {
-  title: "Contact me",
-  lead: "Have a project or an opportunity in mind? Send me a message.",
   email: {
     label: "Email",
     value: "aaronpagente19@gmail.com",

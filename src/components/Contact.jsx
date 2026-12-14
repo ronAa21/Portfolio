@@ -1,4 +1,4 @@
-import { contact, profile } from "../data/content";
+import { contact, profile, sections, ui } from "../data/content";
 import "./Contact.css";
 
 const items = [contact.email, contact.phone, contact.github, contact.linkedin];
@@ -9,11 +9,11 @@ export default function Contact() {
   return (
     <footer className="contact" id="contact" aria-labelledby="contact-title">
       <div className="contact-inner">
-        <p className="kicker contact-kicker">Contact</p>
+        <p className="kicker contact-kicker">{sections.contact.kicker}</p>
         <h2 className="contact-title" id="contact-title">
-          {contact.title}
+          {sections.contact.title}
         </h2>
-        <p className="contact-lead">{contact.lead}</p>
+        <p className="contact-lead">{sections.contact.lead}</p>
 
         <ul className="contact-list">
           {items.map((item) => (
@@ -33,14 +33,14 @@ export default function Contact() {
         </ul>
 
         <a className="btn contact-cta" href={contact.email.href}>
-          Email me <span aria-hidden="true">→</span>
+          {ui.emailMe} <span aria-hidden="true">→</span>
         </a>
 
         <div className="contact-foot">
           <span>
             © {year} {profile.name}
           </span>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">{ui.backToTop} ↑</a>
         </div>
       </div>
     </footer>
