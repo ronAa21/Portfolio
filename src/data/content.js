@@ -5,6 +5,10 @@
 
 import petAdoptionShot from "../../visuals/web/pet-ad-pixel.webp";
 import threadsShot from "../../visuals/web/threads-pixel.webp";
+import notesShot from "../../visuals/web/notes-pixel.webp";
+import decisionShot from "../../visuals/web/decision-pixel.webp";
+import megacatShot from "../../visuals/web/megacat-pixel.webp";
+import gutenverseShot from "../../visuals/web/gutenverse-pixel.webp";
 
 import vrCert from "../../visuals/web/cert-virtual-reality.webp";
 import cyberCert from "../../visuals/web/intro-cybersec.webp";
@@ -104,25 +108,25 @@ export const tools = [
 
 export const projects = [
   {
-    id: "petbo",
-    name: "PetBo",
-    mark: "PB",
+    id: "project-s",
+    name: "Project S",
+    mark: "PS",
     blurb:
-      "A community web app focused on pets, containerised with Docker for smooth deployment.",
-    tech: ["React.js", "Node.js", "PostgreSQL"],
-    image: null,
-    imageAlt: "",
-    live: "",
-    code: "",
-    demo: "",
+      "An order tracking platform with real-time status updates, a cash flow management system, and a real-time chat feature that enables seamless communication between customers and managers.",
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "MySQL", "Socket.io"],
+    image: threadsShot,
+    imageAlt: "Project S login screen with an email and password form",
+    live: "https://project-s-nhsi.onrender.com/",
+    code: "https://github.com/ronAa21/Project-CashFlow",
+    demo: "https://www.youtube.com/watch?v=7gD3Z_tc0Rw",
   },
   {
     id: "pet-adoption",
     name: "Pet Adoption",
     mark: "PA",
     blurb:
-      "Machine learning recommends pets from a user’s test results. Swipe right to adopt, left to pass.",
-    tech: ["React.js", "Node.js", "Express.js", "MySQL", "Python"],
+      "A pet adoption app with the format of a dating app: browse rescues, match with a pet, and start the adoption conversation.",
+    tech: ["React", "Node.js", "Tailwind", "MySQL", "Axios"],
     image: petAdoptionShot,
     imageAlt: "Pet Adoption app login screen with a cat photo and sign-in form",
     live: "https://pet-adoption-web-t3i8.onrender.com",
@@ -130,17 +134,68 @@ export const projects = [
     demo: "",
   },
   {
-    id: "threads",
-    name: "Threads",
-    mark: "TH",
+    id: "notes",
+    name: "Notes App",
+    mark: "NA",
     blurb:
-      "Customers follow orders through live status updates and chat with the manager.",
-    tech: ["JavaScript", "Node.js", "Express.js", "MySQL", "Socket.io"],
-    image: threadsShot,
-    imageAlt: "Threads app login screen with an email and password form",
-    live: "https://project-s-nhsi.onrender.com/",
-    code: "https://github.com/ronAa21/Project-CashFlow",
-    demo: "https://www.youtube.com/watch?v=7gD3Z_tc0Rw",
+      "A simple notes app that highlights full CRUD: create, read, update and delete notes through a small Node + MySQL backend.",
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "MySQL"],
+    image: notesShot,
+    imageAlt: "Notes App login screen with an email and password form",
+    live: "https://first-notes.onrender.com/index.html",
+    code: "https://github.com/ronAa21/Notes-Website",
+    demo: "",
+  },
+  {
+    id: "decision-app",
+    name: "Decision-App",
+    mark: "DA",
+    blurb:
+      "A decision support tool focusing on weighted scoring logic, and also highlights the use of a scalable MVC backend architecture.",
+    tech: ["ReactJS", "JavaScript", "Node.js", "MySQL"],
+    image: decisionShot,
+    imageAlt: "Decision-App screen showing weighted criteria and a scored option list",
+    live: "",
+    code: "https://github.com/ronAa21/Decision-app/tree/main",
+    demo: "",
+  },
+  {
+    id: "library",
+    name: "Library",
+    mark: "LB",
+    blurb:
+      "A gallery site focusing on masonry layouts that also highlights the use of CRUD across the collection.",
+    tech: ["HTML/CSS", "JavaScript", "Node.js", "MySQL", "Grid"],
+    image: null,
+    imageAlt: "",
+    live: "",
+    code: "https://github.com/ronAa21/mock-library",
+    demo: "",
+  },
+  {
+    id: "megacat",
+    name: "Megacat About-me",
+    mark: "MC",
+    blurb: "A commissioned about-me website for a client I worked with previously at Megacat.",
+    tech: ["HTML/CSS", "JavaScript"],
+    image: megacatShot,
+    imageAlt: "Megacat About-me site with a game banner and a welcome login panel",
+    live: "https://about-me-website-five.vercel.app/",
+    code: "https://github.com/ronAa21/About-me-website",
+    demo: "",
+  },
+  {
+    id: "gutenverse",
+    name: "Gutenverse Clone",
+    mark: "GV",
+    blurb:
+      "A static rebuild of the Gutenverse site, focused on matching the original layout with a clean CSS grid.",
+    tech: ["HTML", "CSS", "Grid"],
+    image: gutenverseShot,
+    imageAlt: "Gutenverse Clone home page with the AiYou masthead and post grid",
+    live: "https://gutenverse-clone-3q4z.vercel.app/",
+    code: "https://github.com/ronAa21/Gutenverse-Clone-",
+    demo: "",
   },
 ];
 
